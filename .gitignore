@@ -1,9 +1,20 @@
-# compiled output
-/dist
-/node_modules
-/build
+# === Compiled / build ===
+**/dist/
+**/build/
+**/.next/
 
-# Logs
+# === Node ===
+**/node_modules/
+# (o cache interno do prisma dentro de node_modules continua ignorado)
+**/node_modules/.prisma/
+
+# === Prisma generated (permitir versionar) ===
+# Se seu generated estiver em prisma/generated:
+!**/prisma/generated/**
+# Se estiver em generated/prisma:
+!**/generated/prisma/**
+
+# === Logs ===
 logs
 *.log
 npm-debug.log*
@@ -12,14 +23,8 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
-# OS
+# === SO / Editor ===
 .DS_Store
-
-# Tests
-/coverage
-/.nyc_output
-
-# IDEs and editors
 /.idea
 .project
 .classpath
@@ -28,31 +33,36 @@ lerna-debug.log*
 .settings/
 *.sublime-workspace
 
-# IDE - VSCode
+# VS Code
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# dotenv environment variable files
-.env
+# === Tests ===
+**/coverage/
+**/.nyc_output/
+
+# === Env files ===
+# Você quer versionar APENAS o .env
+!.env
+# Mas continuar ignorando variantes locais/ambiente
+.env.local
 .env.development.local
 .env.test.local
 .env.production.local
-.env.local
+.env.*.local
 
-# temp directory
-.temp
-.tmp
+# === Temp ===
+**/.temp/
+**/.tmp/
 
-# Runtime data
+# === Runtime data ===
 pids
 *.pid
 *.seed
 *.pid.lock
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
+# === Node diagnostic reports ===
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-/generated/prisma
