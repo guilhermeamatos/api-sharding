@@ -7,4 +7,8 @@ export class CreateUserDto {
 
   @IsEmail()
   email: string;
+  
+  @IsNotEmpty()
+  @MinLength(2)
+  country: string
 }
