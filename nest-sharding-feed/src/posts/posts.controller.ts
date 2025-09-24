@@ -12,8 +12,8 @@ export class PostsController {
   }
 
   @Get('feed/:userId')
-  feed(@Param('userId') userId: string) {
+  feed(@Param('userId') userId: string, @Param('country') country: string) {
     const id = Number(userId);
-    return this.postsService.feedByUser(id);
+    return this.postsService.feedByUser(id, country);
   }
 }

@@ -11,4 +11,8 @@ export class CreatePostDto {
 
   @IsOptional()
   content?: string;
+  
+  @IsNotEmpty()
+  @MinLength(2)
+  country: string;
 }

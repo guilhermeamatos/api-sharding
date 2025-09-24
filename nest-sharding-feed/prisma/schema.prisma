@@ -11,6 +11,7 @@ model User {
   id        Int      @id @default(autoincrement())
   name      String
   email     String   @unique
+  country String 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -22,6 +23,7 @@ model Post {
   userId    Int
   title     String
   content   String?
+  country String 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
